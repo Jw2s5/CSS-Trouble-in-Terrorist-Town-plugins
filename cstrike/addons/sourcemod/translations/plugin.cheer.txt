@@ -7,7 +7,7 @@
 	"over cheer limit"
 	{
 		"#format"	"{1:i}"
-		"en"		"You have already reached your maximum number of cheers for this round"
+		"en"		"次数用尽！"
 	}
 	"over jeer limit"
 	{
