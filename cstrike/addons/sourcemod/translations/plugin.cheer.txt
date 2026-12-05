@@ -1,0 +1,17 @@
+﻿"Phrases"
+{
+	"dead cant cheer"
+	{
+		"en"		"You are dead, when was the last time you saw a dead person cheer?"
+	}
+	"over cheer limit"
+	{
+		"#format"	"{1:i}"
+		"en"		"You have already reached your maximum number of cheers for this round"
+	}
+	"over jeer limit"
+	{
+		"#format"	"{1:i}"
+		"en"		"You can only jeer {1} times per round"
+	}
+}
