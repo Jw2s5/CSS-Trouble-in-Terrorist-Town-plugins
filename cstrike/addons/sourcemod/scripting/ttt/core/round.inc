@@ -14,29 +14,24 @@ public Action:StartGame(Handle Timer)
     MaxTraitor = (AlivePlayers < 4) ? 1 : AlivePlayers / 4;
     MaxDetective = (AlivePlayers < 5) ? 0 : AlivePlayers / 5;
 
-    // ===== 叛徒池：上一局叛徒权重降低 =====
     ArrayList TraitorPool = new ArrayList();
     for (int client = 1; client <= MaxClients; client++)
     {
         if (IsClientValid(client) && IsPlayerAlive(client))
         {
-            // 上一局叛徒加入池子时，权重减半（通过 push 两次非叛徒，push 一次叛徒来实现加权）
             if(g_iLastTraitor[client] == 0)
             {
-                // 非上局叛徒，权重正常（push 3 次）
                 TraitorPool.Push(client);
                 TraitorPool.Push(client);
                 TraitorPool.Push(client);
             }
             else
             {
-                // 上局叛徒，权重降低（push 1 次）
                 TraitorPool.Push(client);
             }
         }
     }
 
-    // 记录本局选中的叛徒
     int TraitorList[MAXPLAYERS + 1];
     int TraitorCount = 0;
     ArrayList SelectedTraitors = new ArrayList();
@@ -46,7 +41,6 @@ public Action:StartGame(Handle Timer)
         int randindex = GetRandomInt(0, TraitorPool.Length - 1);
         int randclient = TraitorPool.Get(randindex);
 
-        // 检查是否已经选中过这个玩家
         bool alreadySelected = false;
         for(int j = 0; j < SelectedTraitors.Length; j++)
         {
@@ -68,7 +62,6 @@ public Action:StartGame(Handle Timer)
         TraitorList[TraitorCount++] = randclient;
         SelectedTraitors.Push(randclient);
 
-        // 从池子里移除这个玩家的所有实例
         for(int j = TraitorPool.Length - 1; j >= 0; j--)
         {
             if(TraitorPool.Get(j) == randclient)
@@ -80,7 +73,6 @@ public Action:StartGame(Handle Timer)
     CloseHandle(TraitorPool);
     CloseHandle(SelectedTraitors);
 
-    // ===== 侦探池：上一局侦探权重降低 =====
     ArrayList DetectivePool = new ArrayList();
     for (int client = 1; client <= MaxClients; client++)
     {
@@ -88,14 +80,12 @@ public Action:StartGame(Handle Timer)
         {
             if(g_iLastDetective[client] == 0)
             {
-                // 非上局侦探，权重正常
                 DetectivePool.Push(client);
                 DetectivePool.Push(client);
                 DetectivePool.Push(client);
             }
             else
             {
-                // 上局侦探，权重降低
                 DetectivePool.Push(client);
             }
         }
@@ -142,7 +132,6 @@ public Action:StartGame(Handle Timer)
     CloseHandle(DetectivePool);
     CloseHandle(SelectedDetectives);
 
-    // ===== 剩下的为平民 =====
     for(int client = 1; client <= MaxClients; client++)
     {
         if(g_Client[client].Role == TTT_ROLE_NONE && IsClientValid(client) && IsPlayerAlive(client))
@@ -151,7 +140,6 @@ public Action:StartGame(Handle Timer)
         }
     }
 
-    // ===== 记录本局叛徒和侦探（供下一局排除） =====
     for(int i = 1; i <= MaxClients; i++)
     {
         g_iLastTraitor[i] = 0;
@@ -166,7 +154,6 @@ public Action:StartGame(Handle Timer)
         g_iLastDetective[DetectiveList[i]] = 1;
     }
 
-    // 游戏开始后，所有活着的人血量设为100
     for(int i = 1; i <= MaxClients; i++)
     {
         if(IsClientValid(i) && IsPlayerAlive(i))
@@ -190,7 +177,6 @@ stock TTT_EndRound(int team)
         StopAllSound();
         IsGameEnd = true;
 
-        // 获取所有叛徒名单（只显示名字，不显示死亡状态）
         char traitorList[256];
         char playerName[MAX_NAME_LENGTH];
         int count = 0;
@@ -268,11 +254,6 @@ stock CheckWinConditions()
     }
 }
 
-// ============================================================
-// 直接根据 自定义角色数据 + 真实连接状态 判断胜负
-// 不依赖引擎 IsPlayerAlive / IsClientInGame 的延迟刷新
-// 用于玩家断开后（OnClientDisconnect 延迟 0.1 秒调用）
-// ============================================================
 stock void CheckWinConditionsDirect()
 {
     if(!IsGameStart || IsGameEnd || IsRequiredToPlay)
@@ -283,7 +264,6 @@ stock void CheckWinConditionsDirect()
 
     for(int client = 1; client <= MaxClients; client++)
     {
-        // 1. 已断开的玩家立即排除（比 IsClientInGame 更早失效）
         if(!IsClientConnected(client))
             continue;
         if(IsClientSourceTV(client))
@@ -291,12 +271,10 @@ stock void CheckWinConditionsDirect()
         if(!IsClientInGame(client))
             continue;
 
-        // 2. 角色已被清空（OnClientDisconnect 里清成 NONE）的不算
         int role = g_Client[client].Role;
         if(role == TTT_ROLE_NONE)
             continue;
 
-        // 3. 必须真正活着（IsReallyAlive 已包含 IsPlayerAlive）
         if(!IsReallyAlive(client))
             continue;
 
@@ -318,14 +296,12 @@ stock void CheckWinConditionsDirect()
 
 public Action:CheckGameCondition(Handle Timer)
 {
-    // ===== 计算真实玩家数（排除 SourceTV） =====
     int realPlayers = 0;
     for(int i = 1; i <= MaxClients; i++)
     {
         if(IsClientValid(i) && !IsClientSourceTV(i))
             realPlayers++;
     }
-    // ==========================================
 
     if(realPlayers < ttt_gamestart_require.IntValue)
     {
