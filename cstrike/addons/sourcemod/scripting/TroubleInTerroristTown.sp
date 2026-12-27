@@ -154,10 +154,8 @@ public OnClientDisconnect(int client)
 {
     UnHookSDKHooks(client);
 
-    // 先把退出的玩家角色清零
     g_Client[client].Role = TTT_ROLE_NONE;
 
-    // 延迟 0.1 秒再判，等引擎把玩家标记成断开
     CreateTimer(0.1, Timer_CheckWinAfterDisconnect, _, TIMER_FLAG_NO_MAPCHANGE);
 
     HudOnClientDisconnect(client);
@@ -170,10 +168,8 @@ public OnClientDisconnect(int client)
 
 public Action Timer_CheckWinAfterDisconnect(Handle timer)
 {
-    // 直接算，跳过断开的玩家
     CheckWinConditionsDirect();
 
-    // 也跑一遍原来的逻辑
     CheckGameCondition(INVALID_HANDLE);
     CheckWinConditions();
     if(IsGameStart && !IsGameEnd)
@@ -263,9 +259,7 @@ public Action:OnPlayerRunCmd(int client, int &buttons, int &impulse, float vel[3
         }
     }
     lastUseButton[client] = buttons;
-    // ===============================================
 
-    // ===== 按 P 键（手电筒 impulse 100）悄悄检查尸体 =====
     if(impulse == 100)
     {
         int aimTarget = TTT_GetClientAimTarget(client, false);
@@ -282,16 +276,13 @@ public Action:OnPlayerRunCmd(int client, int &buttons, int &impulse, float vel[3
                     body.Found = true;
                     SetRagdollArray(body);
                     
-                    // 弹出和按 E 完全一样的菜单
                     CheckBody(client, buttons);
                     
-                    // 清除 impulse，防止触发手电筒
                     impulse = 0;
                 }
             }
         }
     }
-    // ===============================================
 
     if(buttons & IN_USE && !(GetClientButtons(client) & IN_USE) && (buttons & IN_RELOAD))
     {
@@ -323,7 +314,6 @@ public Action:OnPlayerRunCmd(int client, int &buttons, int &impulse, float vel[3
         }
     }
 
-    //--------------GrabberMod--------------//
     if (buttons & IN_JUMP)
     {
         int iEnt = GetEntPropEnt(client, Prop_Send, "m_hGroundEntity");
