@@ -30,7 +30,7 @@ public Action TTT_OnItemPurchase(int client, int ItemID)
     if(ItemID == g_ItemID)
     {
         int before_weapon = GetPlayerWeaponSlot(client, CS_SLOT_SECONDARY);
-        if(before_weapon != -1)     //如果主武器槽位有武器
+        if(before_weapon != -1)
         {
             char classname[32];
             GetEntityClassname(before_weapon, classname, sizeof(classname));
