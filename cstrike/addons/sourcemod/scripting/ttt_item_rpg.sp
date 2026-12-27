@@ -21,7 +21,7 @@ public Plugin:myinfo = {
 #define NadeDamage 270.0
 #define NadeRadius 450.0
 
-int g_ItemID, v_RPGModel, w_RPGModel, g_RPGMode[MAXPLAYERS + 1] = {0, ...};     //1为激光制导
+int g_ItemID, v_RPGModel, w_RPGModel, g_RPGMode[MAXPLAYERS + 1] = {0, ...};
 
 new Float:SpinVel[3] = {0.0, 0.0, 200.0};
 new Float:SmokeOrigin[3] = {-30.0,0.0,0.0};
@@ -32,7 +32,7 @@ char buffer[64];
 public OnConfigsExecuted()
 {
     g_ItemID = TTT_RegisterShopItem("RPG 火箭筒", ITEMTYPE_WEAPON, "能造成极高伤害的范围性武器", 1, TTT_ROLE_TRAITOR, -1, 1, 0);
-    AddTempEntHook("Shotgun Shot", Hook_ShotgunShot);   //钩住玩家开火事件
+    AddTempEntHook("Shotgun Shot", Hook_ShotgunShot);
 }
 
 public OnMapStart()
@@ -111,7 +111,7 @@ public Action TTT_OnItemPurchase(int client, int ItemID)
     if(ItemID == g_ItemID)
     {
         int before_weapon = GetPlayerWeaponSlot(client, WEAPON_SLOT);
-        if(before_weapon != -1)     //如果主武器槽位有武器
+        if(before_weapon != -1)
         {
             char classname[32];
             GetEntityClassname(before_weapon, classname, sizeof(classname));
@@ -261,7 +261,6 @@ public InitMissile(const char[] output, int caller, int activator, float delay)
 
 public Action:MissileThink(const String:output[], caller, activator, Float:delay)
 {
-    // detonate any missiles that stopped for any reason but didn't detonate.
     decl Float:CheckVec[3];
     GetEntPropVector(caller, Prop_Send, "m_vecVelocity", CheckVec);
     if ((CheckVec[0] == 0.0) && (CheckVec[1] == 0.0) && (CheckVec[2] == 0.0))
@@ -278,7 +277,6 @@ public Action:MissileThink(const String:output[], caller, activator, Float:delay
     	new Float:ClosestDistance = MaxWorldLength;
     	decl Float:TargetVec[3];
     	
-    	// make the missile go towards the coordinates the player is looking at.
     	if (g_RPGMode[Owner] == 1)
     	{
     		decl Float:OwnerAng[3];
@@ -302,7 +300,6 @@ public Action:MissileThink(const String:output[], caller, activator, Float:delay
     		ScaleVector(TargetVec, NadeSpeed / 1000.0);
     		AddVectors(TargetVec, CurrentVec, FinalVec);
     	}
-    	// ignore turning arc if the missile is close to the enemy to avoid it circling them.
     	else
     	{
     		FinalVec = TargetVec;
@@ -331,7 +328,6 @@ public Action:OnStartTouch(entity, other)
 		StopSound(entity, 1, "weapons/rpg/rocket1.wav");
 		CreateExplosion(entity);
 	}
-	// detonate if the missile hits something solid.
 	else if((GetEntProp(other, Prop_Data, "m_nSolidType") != _:SOLID_NONE) && (!(GetEntProp(other, Prop_Data, "m_usSolidFlags") & 0x0004)))
 	{
 		StopSound(entity, 1, "weapons/rpg/rocket1.wav");
