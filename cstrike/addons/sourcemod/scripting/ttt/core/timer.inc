@@ -56,8 +56,6 @@ stock StopStartGameCountdown()
     }
 }
 
-//---------------------------------------------------------
-
 stock StartRoundTimeCountdown()
 {
     TTT_EndTimer(tRoundTime);
@@ -174,8 +172,6 @@ public Action:DNACheckTimeCountdown(Handle:Timer, int client)
     g_Client[client].DNACheckCountdownTimer = CreateTimer(1.0, DNACheckTimeCountdown, client);
     return Plugin_Continue;
 }
-
-//---------------------------------------------------------
 
 stock TTT_EndAllTimer()
 {
