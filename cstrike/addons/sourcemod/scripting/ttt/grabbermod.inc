@@ -1,6 +1,5 @@
 void GrabPhysicsEntity(int client)
 {
-    //if (!IsGameStart) return;
     int vm = GetEntPropEnt(client, Prop_Data, "m_hViewModel");
     if(IsValidEntity(vm))
     {
@@ -16,7 +15,6 @@ void GrabPhysicsEntity(int client)
     iEntity = GetObject(client, false);
     if (iEntity == -1) return;
 
-    // ===== 过滤武器 =====
     if(IsValidEntity(iEntity))
     {
         char clsname[32];
@@ -24,7 +22,6 @@ void GrabPhysicsEntity(int client)
         if(StrContains(clsname, "weapon_", false) == 0)
             return;
     }
-    // ====================
 
     float fEntityPos[3], fClientPos[3];
 
@@ -75,7 +72,7 @@ void GrabPhysicsEntity(int client)
 
     if (StrContains(sName, "ragdoll", false) != -1)
     {
-        // This check should fix this crash bug: https://youtu.be/GbpkerPoO7g
+
         if (GetVectorDistance(fEntityPos, fClientPos, false) > 150.0)
         {
             return;
@@ -86,7 +83,6 @@ void GrabPhysicsEntity(int client)
         if(TR_DidHit(trace))
         {
             int target = TR_GetEntityIndex(trace);
-            // 确保目标实体有效，并且确实是一个有物理属性的实体
             if(IsValidEntity(target) && target > MaxClients)
             {
                 float avec[2][3];
@@ -106,10 +102,8 @@ void GrabPhysicsEntity(int client)
 
     g_Client[client].Object = EntIndexToEntRef(iEntity);
     g_Client[client].Distance = GetVectorDistance(fEntityPos, fClientPos, false);
-    //Phys_SetVelocity(iEntity, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0});      //VELOCITY清空
     TeleportEntity(iEntity, NULL_VECTOR, NULL_VECTOR, {0.0, 0.0, 0.0});
     SDKHook(client, SDKHook_PreThink, OnPreThink);
-    //音效
 }
 
 int GetObject(int client, bool hitSelf=true)
@@ -169,11 +163,9 @@ int ReplacePhysicsEntity(int iEntity)
 
 public bool TraceASDF(int entity, int mask)
 {
-    // 过滤玩家
     if(entity >= 1 && entity <= MaxClients)
         return false;
 
-    // 过滤武器
     if(IsValidEntity(entity))
     {
         char classname[32];
@@ -252,14 +244,12 @@ void Command_UnGrab(int client)
         int ent = EntRefToEntIndex(g_Client[client].Object);
         if(IsValidEntity(ent))
         {
-            // ===== 只有物理实体才有 m_hPhysicsAttacker =====
             char classname[32];
             GetEntityClassname(ent, classname, sizeof(classname));
             if(StrContains(classname, "weapon_", false) != 0)
             {
                 SetEntPropEnt(ent, Prop_Data, "m_hPhysicsAttacker", 0);
             }
-            // ==============================================
         }
         g_Client[client].Object = -1;
         SDKUnhook(client, SDKHook_PreThink, OnPreThink);
