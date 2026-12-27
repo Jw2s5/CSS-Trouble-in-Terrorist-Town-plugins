@@ -29,7 +29,7 @@ int w_AWPModel;
 
 public OnPluginStart()
 {
-    AddTempEntHook("Shotgun Shot", Hook_ShotgunShot);   //钩住玩家开火事件，达到消音效果
+    AddTempEntHook("Shotgun Shot", Hook_ShotgunShot);
 }
 
 public OnConfigsExecuted()
@@ -108,7 +108,7 @@ public Action TTT_OnItemPurchase(int client, int ItemID)
     if(ItemID == g_ItemID)
     {
         int before_weapon = GetPlayerWeaponSlot(client, WEAPON_SLOT);
-        if(before_weapon != -1)     //如果主武器槽位有武器
+        if(before_weapon != -1)
         {
             char classname[32];
             GetEntityClassname(before_weapon, classname, sizeof(classname));
