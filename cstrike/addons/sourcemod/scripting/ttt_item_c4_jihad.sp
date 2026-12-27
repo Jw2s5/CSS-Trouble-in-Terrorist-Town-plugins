@@ -40,7 +40,6 @@ public OnPluginStart()
 {
     HookEvent("round_start", Event_RoundStart);
     HookEvent("player_death", Event_PlayerDeath, EventHookMode_Pre);
-    //RegConsoleCmd("drop", HookDropCommand);
 }
 
 public Action:Event_PlayerDeath(Handle:event, const String:name[], bool:dontBroadcast)
@@ -122,7 +121,6 @@ public OnWeaponSwitchPost(int client, int weapon)
     GetEntityClassname(weapon, aWeapon, sizeof(aWeapon));
     if(strcmp(aWeapon, WEAPON_BASE) == 0)
     {
-        //由于客户端预测，模型会闪烁，现已更换方法
         //int vm = GetEntPropEnt(client, Prop_Data, "m_hViewModel");
         //SetEntProp(vm, Prop_Send, "m_nModelIndex", v_AWPModel);
         SetEntProp(weapon, Prop_Send, "m_iWorldModelIndex", w_Model);
@@ -166,7 +164,6 @@ public Action OnPlayerRunCmd(int client, int &buttons, int &impulse, float vel[3
 {
     if (!TTT_IsClientValid(client) || !IsPlayerAlive(client)) return Plugin_Continue;
     
-    // 左键触发引爆
     if(buttons & IN_ATTACK)
     {
         decl String:ClassName[32];
