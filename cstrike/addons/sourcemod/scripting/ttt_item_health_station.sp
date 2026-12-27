@@ -126,8 +126,6 @@ public OnWeaponSwitchPost(int client, int weapon)
         GetEntityClassname(weapon, aWeapon, sizeof(aWeapon));
         if(StrEqual(aWeapon, WEAPON_BASE))
         {
-            //int vm = GetEntPropEnt(client, Prop_Data, "m_hViewModel");
-            //SetEntProp(vm, Prop_Send, "m_nModelIndex", v_Model);
             SetEntProp(weapon, Prop_Send, "m_iWorldModelIndex", w_Model);
         }
     }
@@ -310,8 +308,6 @@ public Action:OnPlayerRunCmd(int client, int &buttons, int &impulse, float vel[3
         vecEndPos[0] += vecDir[0] * 55.0;
         vecEndPos[1] += vecDir[1] * 55.0;
         vecEndPos[2] += vecDir[2] * 55.0;
-        //Min: -15.2 -17.2 -0.2
-        //Max: 17.2 15.3 24.2
         Handle trace = TR_TraceHullFilterEx(vecStartPos, vecEndPos, {-15.2, -17.2, -0.2}, {17.2, 15.3, 24.2}, MASK_SOLID, TraceRayDontHitSelf, client);
         if(TR_GetFraction(trace) == 1.0)
         {
