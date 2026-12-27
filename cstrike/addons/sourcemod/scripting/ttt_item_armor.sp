@@ -36,17 +36,14 @@ public Action TTT_OnItemPurchase(int client, int ItemID)
 {
     if(ItemID == g_ItemID[0] || ItemID == g_ItemID[1] || ItemID == g_ItemID[2])
     {
-        // 获取当前护甲值
         int currentArmor = GetEntProp(client, Prop_Send, "m_ArmorValue");
         
-        // 护甲上限100
         if(currentArmor >= 100)
         {
             CPrintToChat(client, "%s护甲已满！", TTT_TAG);
             return Plugin_Handled;
         }
         
-        // 叠加护甲，不超过100
         int newArmor = currentArmor + ARMOR_ADD;
         if(newArmor > 100) newArmor = 100;
         
