@@ -68,7 +68,6 @@ public Action Timer_FixViewModel(Handle timer)
         if(!StrEqual(classname, WEAPON_BASE))
             continue;
 
-        // 1) 把玩家自带的（原版）第一人称模型取消隐藏，这就是 p228 本身的枪模
         int vm = GetEntPropEnt(client, Prop_Send, "m_hViewModel");
         if(vm > 0 && IsValidEntity(vm))
         {
@@ -80,7 +79,6 @@ public Action Timer_FixViewModel(Handle timer)
             }
         }
 
-        // 2) 把核心插件额外造的那个“自定义视图模型”藏起来
         int ent = -1;
         while((ent = FindEntityByClassname(ent, "predicted_viewmodel")) != -1)
         {
@@ -118,7 +116,6 @@ public Action TTT_OnItemPurchase(int client, int ItemID)
         CS_DropWeapon(client, before_weapon, false);
     }
 
-    // 直接给原版 p228，模型、音效全由游戏本体负责
     int wepent = GivePlayerItem(client, WEAPON_BASE);
     if(IsValidEntity(wepent))
     {
