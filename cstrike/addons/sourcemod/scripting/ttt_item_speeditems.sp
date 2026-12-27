@@ -17,11 +17,8 @@ public Plugin:myinfo = {
 #define ADRENO_HEALTH_REMOVE_PERSEC 3
 #define ADRENO_SPEEDTIME 15.0
 
-//#define SND_ADRENO "player/breathe1.wav"
-
 int g_ItemID[6];
 
-// 双击W检测
 int g_iWPressCount[MAXPLAYERS + 1];
 float g_fWFirstPressTime[MAXPLAYERS + 1];
 bool g_bSpeedActive[MAXPLAYERS + 1];
@@ -152,14 +149,12 @@ public Action OnPlayerRunCmd(int client, int &buttons, int &impulse, float vel[3
     }
     else
     {
-        // 松开W键时，重置双击计数
         if(g_iWPressCount[client] == 1)
         {
             g_iWPressCount[client] = 0;
         }
     }
     
-    // 如果没有加速靴且没有肾上腺素，恢复速度
     if(!g_bSpeedActive[client] && !g_Client[client].HasAdreno)
     {
         SetEntPropFloat(client, Prop_Data, "m_flLaggedMovementValue", 1.0);
@@ -191,7 +186,6 @@ public Action RemoveHealthEffect(Handle Timer, int client)
             KillTimer(g_Client[client].AdrenoSpeedTimer);
             g_Client[client].AdrenoSpeedTimer = INVALID_HANDLE;
         }
-        //EmitSoundToClient(client, SND_ADRENO, client, SNDCHAN_STATIC, _, SND_STOPLOOPING);
         return Plugin_Continue;
     }
     int after_health = Max(1, GetClientHealth(client) - Min(g_Client[client].AdrenoHPAmount, ADRENO_HEALTH_REMOVE_PERSEC));
@@ -225,5 +219,4 @@ public ResetPlayerVars(int client)
     g_iWPressCount[client] = 0;
     g_fWFirstPressTime[client] = 0.0;
     if(!TTT_IsClientValid(client)) return;
-    //EmitSoundToClient(client, SND_ADRENO, client, SNDCHAN_STATIC, _, SND_STOPLOOPING);
 }
