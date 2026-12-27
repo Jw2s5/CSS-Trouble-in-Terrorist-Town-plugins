@@ -29,7 +29,6 @@ public OnPluginStart()
     g_cvNoBlock = FindConVar("sm_noblock");
     g_cvRequire = FindConVar("ttt_gamestart_require");
 
-    // 每 0.5 秒检测人数/身份，切换 noblock
     CreateTimer(0.5, Timer_CheckPlayers, _, TIMER_REPEAT);
 
     RegConsoleCmd("sm_block2", Command_Block2, "临时开启 noblock 5 秒");
@@ -39,7 +38,6 @@ public OnPluginStart()
     HookEvent("round_end", Event_RoundEnd, EventHookMode_PostNoCopy);
 }
 
-// ===== 回合开始：重置每局使用次数 =====
 public Action Event_RoundStart(Event event, const char[] name, bool dontBroadcast)
 {
     for(int i = 1; i <= MaxClients; i++)
@@ -59,13 +57,11 @@ public Action Event_RoundEnd(Event event, const char[] name, bool dontBroadcast)
     return Plugin_Continue;
 }
 
-// ===== 每 0.5 秒检测人数/身份，切换 noblock =====
 public Action Timer_CheckPlayers(Handle timer)
 {
     if(g_cvNoBlock == null)
         return Plugin_Continue;
 
-    // 临时 noblock 生效中，不覆盖
     if(g_hTempNoBlockTimer != INVALID_HANDLE && IsValidHandle(g_hTempNoBlockTimer))
         return Plugin_Continue;
 
@@ -116,7 +112,6 @@ public Action Timer_CheckPlayers(Handle timer)
     return Plugin_Continue;
 }
 
-// ===== !block2 临时开 noblock 5 秒 =====
 public Action Command_Block2(int client, int args)
 {
     if(!IsClientValid(client))
@@ -125,28 +120,24 @@ public Action Command_Block2(int client, int args)
     if(g_cvNoBlock == null)
         return Plugin_Handled;
 
-    // 准备期不需要用
     if(g_bNoBlockOn)
     {
         CPrintToChat(client, "%s{red}准备期间已开启 noblock，无需使用！", TTT_TAG);
         return Plugin_Handled;
     }
 
-    // 检查使用次数
     if(g_iBlock2Uses[client] >= MAX_BLOCK2_USES)
     {
         CPrintToChat(client, "%s{red}本回合您已使用过 %d 次，无法再使用！", TTT_TAG, MAX_BLOCK2_USES);
         return Plugin_Handled;
     }
 
-    // 已经有临时 noblock 在跑
     if(g_hTempNoBlockTimer != INVALID_HANDLE && IsValidHandle(g_hTempNoBlockTimer))
     {
         CPrintToChat(client, "%s{red}临时 noblock 已经在生效中！", TTT_TAG);
         return Plugin_Handled;
     }
 
-    // 开 noblock
     g_cvNoBlock.SetInt(1);
     g_iBlock2Uses[client]++;
 
@@ -162,7 +153,6 @@ public Action Timer_DisableTempNoBlock(Handle timer)
 {
     g_hTempNoBlockTimer = INVALID_HANDLE;
 
-    // 只有游戏进行中才关
     if(!g_bNoBlockOn && g_cvNoBlock != null)
     {
         g_cvNoBlock.SetInt(0);
