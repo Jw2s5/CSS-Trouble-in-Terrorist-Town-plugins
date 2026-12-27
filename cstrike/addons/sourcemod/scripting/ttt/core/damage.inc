@@ -2,7 +2,6 @@ stock Action DamageOnTakeDamage(int victim, int &attacker, int &inflictor, float
 {
     decl String:classname[64];
     GetEdictClassname(inflictor, classname, sizeof(classname));
-    // If entity is a trigger, then allow damage. (Map is damaging client)
     if (StrContains(classname, "trigger") > -1 || !IsClientValid(attacker))
     {
         return Plugin_Continue;
@@ -76,10 +75,8 @@ stock Action DamageOnTraceAttack(int victim, int &attacker, &inflictor, float &d
     if((!IsGameStart && !IsGameEnd) || IsRequiredToPlay)
     	return Plugin_Handled;
     
-    // Client was shot or knifed.
     if (damagetype & 16384)
     {
-        // If attacker isn't valid, then allow damage.
         if (!IsClientValid(attacker))
             return Plugin_Continue;
         
