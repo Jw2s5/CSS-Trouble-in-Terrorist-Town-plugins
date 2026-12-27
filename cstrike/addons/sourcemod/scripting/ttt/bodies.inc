@@ -69,8 +69,6 @@ int CreateRagdoll(int client)
     GetClientAbsOrigin(client, fOrigin);
     GetClientAbsAngles(client, fAngles);
     GetEntPropVector(client, Prop_Data, "m_vecAbsVelocity", fVelocity);
-    // 我们没有必要在这里把它设置为NULL_VECTOR，所以只是把速度归一化，
-    // 以符合我们事先检查的最大速度，也许也可以降低这个速度。
     float speed = GetVectorLength(fVelocity);
     if (speed >= 500.0)
     {
@@ -86,8 +84,6 @@ int CreateRagdoll(int client)
         TeleportEntity(iEntity, fOrigin, fAngles, fVelocity);
     }
     SetEntPropEnt(client, Prop_Send, "m_hRagdoll", iEntity);
-
-   // PrintToChatAll("%d", GetEntProp(iEntity, Prop_Send, "m_iParentAttachment"))
 
     return iEntity;
 }
