@@ -21,7 +21,6 @@ public OnPluginStart()
     HookEvent("player_death", Event_PlayerDeath);
     HookEvent("player_spawn", Event_PlayerSpawn);
     
-    // 每 0.5 秒更新一次
     CreateTimer(0.1, Timer_UpdateTags, _, TIMER_REPEAT);
 }
 
@@ -82,7 +81,6 @@ public Action Timer_UpdateTags(Handle timer)
             Format(tag, sizeof(tag), "死亡");
         }
         
-        // 只在 tag 变化时设置，避免重复触发
         if(!StrEqual(g_sLastTag[i], tag))
         {
             CS_SetClientClanTag(i, tag);
