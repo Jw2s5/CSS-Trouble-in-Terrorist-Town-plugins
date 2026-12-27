@@ -181,7 +181,7 @@ stock void CheckTraitorsLeft()
     int aliveTraitors = 0;
     for(int i = 1; i <= MaxClients; i++)
     {
-        if(IsClientValid(i) && IsReallyAlive(i) && g_Client[i].Role == TTT_ROLE_TRAITOR)  // ← 改成 IsReallyAlive
+        if(IsClientValid(i) && IsReallyAlive(i) && g_Client[i].Role == TTT_ROLE_TRAITOR)
         {
             aliveTraitors++;
         }
