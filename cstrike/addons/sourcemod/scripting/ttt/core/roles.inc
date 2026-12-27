@@ -28,15 +28,10 @@ stock SetClientRole(int client, int Role)
         new weapon = GivePlayerItem(client, "weapon_ump45");
         GivePlayerItem()
         PrintToChat(client, "1: %d | 2: %d", GetEntData(weapon, offset1), GetEntData(client, offset2))
-        //SetEntProp(weapon, Prop_Send, "m_iClip1", 5);
-        //SetEntData(weapon, offset, 50, _, true);
     }
     else if(Role == TTT_ROLE_TRAITOR)
     {
         GivePlayerItem(client, "weapon_hegrenade");
-        //new weapon = GivePlayerItem(client, "weapon_awp");
-        //SetEntProp(weapon, Prop_Send, "m_iClip1", 5);
-        //SetEntData(weapon, offset, 5, _, true);
     }
     */
     CS_SwitchTeam(client, Role == TTT_ROLE_DETECTIVE ? CS_TEAM_CT : CS_TEAM_T);
