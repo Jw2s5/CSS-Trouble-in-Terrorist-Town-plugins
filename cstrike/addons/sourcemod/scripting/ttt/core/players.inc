@@ -98,8 +98,6 @@ public OnClientThinkPost(client)
         return;
     }
     
-    //just stuck the weapon switching in here aswell instead of a separate hook
-    //只是把武器切换也放在这里，而不是一个单独的钩子
     if (WeaponIndex != OldWeapon[client])
     {
         GetEdictClassname(WeaponIndex, ClassName, sizeof(ClassName));
@@ -110,15 +108,12 @@ public OnClientThinkPost(client)
             g_aViewModel.GetArray(i, ViewModelArray, sizeof(ViewModelArray));
             if (strcmp(ClassName, ViewModelArray.weapon_base, false) == 0)
             {
-                //隐藏原ViewModel
                 new EntEffects = GetEntProp(g_Client[client].ClientVM[0], Prop_Send, "m_fEffects");
                 EntEffects |= EF_NODRAW;
                 SetEntProp(g_Client[client].ClientVM[0], Prop_Send, "m_fEffects", EntEffects);
-                //显示被隐藏的ViewModel
                 EntEffects = GetEntProp(g_Client[client].ClientVM[1], Prop_Send, "m_fEffects");
                 EntEffects &= ~EF_NODRAW;
                 SetEntProp(g_Client[client].ClientVM[1], Prop_Send, "m_fEffects", EntEffects);
-                //set model and copy over props from viewmodel to used viewmodel
                 SetEntProp(g_Client[client].ClientVM[1], Prop_Send, "m_nModelIndex", ViewModelArray.model_index);
                 SetEntPropEnt(g_Client[client].ClientVM[1], Prop_Send, "m_hWeapon", GetEntPropEnt(g_Client[client].ClientVM[0], Prop_Send, "m_hWeapon"));
                 SetEntProp(g_Client[client].ClientVM[1], Prop_Send, "m_nSequence", GetEntProp(g_Client[client].ClientVM[0], Prop_Send, "m_nSequence"));
@@ -129,7 +124,6 @@ public OnClientThinkPost(client)
         }
         if(!match)
         {
-            //如果当前所持武器并不需要用到未使用的VM模型，则隐藏
             new EntEffects = GetEntProp(g_Client[client].ClientVM[1], Prop_Send, "m_fEffects");
             EntEffects |= EF_NODRAW;
             SetEntProp(g_Client[client].ClientVM[1], Prop_Send, "m_fEffects", EntEffects);
@@ -141,7 +135,6 @@ public OnClientThinkPost(client)
     {
         if (g_Client[client].IsCustom)
         {
-            //copy the animation stuff from the viewmodel to the used one every frame
             SetEntProp(g_Client[client].ClientVM[1], Prop_Send, "m_nSequence", GetEntProp(g_Client[client].ClientVM[0], Prop_Send, "m_nSequence"));
             SetEntPropFloat(g_Client[client].ClientVM[1], Prop_Send, "m_flPlaybackRate", GetEntPropFloat(g_Client[client].ClientVM[0], Prop_Send, "m_flPlaybackRate"));
             
@@ -151,7 +144,6 @@ public OnClientThinkPost(client)
             }
         }
     }
-    //hide viewmodel a frame after spawning
     if (g_Client[client].SpawnCheck)
     {
         g_Client[client].SpawnCheck = false;
