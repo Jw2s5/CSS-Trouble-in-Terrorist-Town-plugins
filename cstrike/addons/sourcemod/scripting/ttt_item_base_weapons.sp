@@ -37,7 +37,7 @@ public Action TTT_OnItemPurchase(int client, int ItemID)
     if(ItemID == g_ItemID[0] || ItemID == g_ItemID[1] || ItemID == g_ItemID[2])
     {
         int before_weapon = GetPlayerWeaponSlot(client, CS_SLOT_SECONDARY);
-        if(before_weapon != -1)     //如果副武器槽位有武器
+        if(before_weapon != -1)
         {
             char classname[32];
             GetEntityClassname(before_weapon, classname, sizeof(classname));
@@ -58,7 +58,7 @@ public Action TTT_OnItemPurchase(int client, int ItemID)
     if(ItemID == g_ItemID[3] || ItemID == g_ItemID[4] || ItemID == g_ItemID[5])
     {
         int before_weapon = GetPlayerWeaponSlot(client, CS_SLOT_PRIMARY);
-        if(before_weapon != -1)     //如果副武器槽位有武器
+        if(before_weapon != -1)
         {
             char classname[32];
             GetEntityClassname(before_weapon, classname, sizeof(classname));
