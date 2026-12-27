@@ -56,7 +56,6 @@ public OnMapStart()
     Format(buffer, sizeof(buffer), "sound/%s", SOUND_NEARBY);
     AddFileToDownloadsTable(buffer);
     
-    // 预缓存丧尸音效
     for(int i = 1; i <= 3; i++)
     {
         char sound[64];
@@ -107,7 +106,6 @@ public Action OnPlayerRunCmd(int client, int &buttons, int &impulse, float vel[3
     if(!g_bInfection[client])
         return Plugin_Continue;
     
-    // 冻结移动
     vel[0] = 0.0;
     vel[1] = 0.0;
     vel[2] = 0.0;
@@ -235,7 +233,6 @@ void StartInfection(int attacker, int target)
         }
         EndMessage();
     }
-    // ==========================
     
     EmitSoundToClient(target, SOUND_INFECT);
     
