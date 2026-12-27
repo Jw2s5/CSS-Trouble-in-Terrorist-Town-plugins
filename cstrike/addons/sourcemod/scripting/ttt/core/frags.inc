@@ -107,7 +107,6 @@ AddKillingFrags(int victim, int attacker)
     }
 }
 
-// 身份死亡奖励积分：侦探死给存活叛徒+1，叛徒死给存活侦探+1
 AddRoleDeathCredits(int victim)
 {
     if(!IsClientValid(victim))
@@ -139,7 +138,7 @@ AddRoleDeathCredits(int victim)
             if(g_Client[i].Role == TTT_ROLE_DETECTIVE)
             {
                 g_Client[i].Credits++;
-                CPrintToChat(i, "%s击杀叛徒你获得了 1 积分", TTT_TAG);
+                CPrintToChat(i, "%s叛徒死亡你获得了 1 积分", TTT_TAG);
             }
         }
     }
