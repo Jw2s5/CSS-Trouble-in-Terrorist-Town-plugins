@@ -104,9 +104,6 @@ public OnWeaponSwitchPost(int client, int weapon)
         GetEntityClassname(weapon, aWeapon, sizeof(aWeapon));
         if(StrEqual(aWeapon, WEAPON_BASE))
         {
-            //由于客户端预测，模型会闪烁，现已更换方法
-            //int vm = GetEntPropEnt(client, Prop_Data, "m_hViewModel");
-            //SetEntProp(vm, Prop_Send, "m_nModelIndex", v_DeagleModel);
             SetEntProp(weapon, Prop_Send, "m_iWorldModelIndex", w_DeagleModel);
         }
     }
@@ -132,7 +129,7 @@ public Action TTT_OnItemPurchase(int client, int ItemID)
     if(ItemID == g_ItemID)
     {
         int before_weapon = GetPlayerWeaponSlot(client, WEAPON_SLOT);
-        if(before_weapon != -1)     //如果副武器槽位有武器
+        if(before_weapon != -1)
         {
             char classname[32];
             GetEntityClassname(before_weapon, classname, sizeof(classname));
@@ -169,7 +166,6 @@ public Action TTT_OnTraceAttack(int victim, int &attacker, int &inflictor, float
             }
             else
             {
-                // 打的是平民：不造成伤害，但在其头顶弹出平民图标(和侦探图标一样所有人可见)
                 if(IsClientValid(victim) && TTT_GetClientRole(victim) == TTT_ROLE_INNOCENT)
                 {
                     ShowCivilianIcon(victim);
