@@ -65,10 +65,8 @@ public OnMapStart()
     v_CrowbarModel = PrecacheModel(V_CROWBARMODEL);
     w_CrowbarModel = PrecacheModel(W_CROWBARMODEL);
 
-    // 服务端控制台打印真实索引：0 = 服务端没找到文件（跟客户端本地有没有无关）
     PrintToServer("[Crowbar] v_index=%d w_index=%d", v_CrowbarModel, w_CrowbarModel);
 
-    // 只有索引有效时才注册，否则全世界的小刀都会变成 ERROR
     if(v_CrowbarModel > 0)
         TTT_RegisterViewModel(WEAPON_BASE, v_CrowbarModel);
 
@@ -94,7 +92,6 @@ public OnMapEnd()
     }
 }
 
-// 每 0.25 秒把手里小刀的世界模型钉成撬棍，防止重生/换枪/捡枪被重置回默认小刀
 public Action Timer_ForceCrowbarWorldModel(Handle timer)
 {
     if(w_CrowbarModel <= 0)
@@ -146,7 +143,6 @@ public OnClientDisconnect(int client)
     g_Client[client].buttons = 0;
 }
 
-// ===== 自己维护 buttons，不依赖主插件 =====
 public Action OnPlayerRunCmd(int client, int &buttons, int &impulse, float vel[3], float angles[3], int &weapon, int &subtype, int &cmdnum, int &tickcount, int &seed, int mouse[2])
 {
     if(!IsClientValid(client))
@@ -155,7 +151,6 @@ public Action OnPlayerRunCmd(int client, int &buttons, int &impulse, float vel[3
     g_Client[client].buttons = buttons;
     return Plugin_Continue;
 }
-// ==========================================
 
 public Action TTT_OnItemPurchase(int client, int ItemID)
 {
