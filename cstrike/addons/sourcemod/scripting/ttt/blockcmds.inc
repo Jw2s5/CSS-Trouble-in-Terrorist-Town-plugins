@@ -4,7 +4,6 @@ InitCmdBlock()
     RegConsoleCmd("jointeam", HookCommands);
     RegConsoleCmd("joinclass", HookCommands);
     RegConsoleCmd("explode", HookCommands);
-    //RegConsoleCmd("spectate", HookCommands);
     for (int i = 0; i < sizeof(RadioCMDs); i++)
     {
         RegConsoleCmd(RadioCMDs[i], HookCommands);
