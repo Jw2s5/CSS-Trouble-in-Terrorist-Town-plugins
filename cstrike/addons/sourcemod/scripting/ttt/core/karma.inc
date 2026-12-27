@@ -61,7 +61,6 @@ CheckPlayerKarma(int client)
         {
             ServerCommand("sm_kick %N \"您因为Karma值过低而被踢出!\"", client);
         }
-        // 只在游戏未开始（倒计时/准备阶段）显示Karma
 if(IsGameStart)
 {
     CPrintToChat(client, "%s当前Karma值: {yellow}%d", TTT_TAG, g_Client[client].Karma);
@@ -74,7 +73,6 @@ RestoreKarma(int client)
     if(g_Client[client].Karma < ttt_karma_min.IntValue)
     {
         g_Client[client].Karma = ttt_karma_min.IntValue;
-        // 恢复时显示当前Karma值
         if(!IsGameStart)
         {
             CPrintToChat(client, "%s当前Karma值: {yellow}%d", TTT_TAG, g_Client[client].Karma);
