@@ -8,7 +8,7 @@
 
 public Plugin myinfo = {
     name = "[TTT] 规则同意系统",
-    author = "Your Name",
+    author = "Jw2s5",
     description = "进服自动弹出规则菜单，只弹一次",
     version = "1.0",
     url = ""
@@ -43,7 +43,6 @@ public void OnClientPutInServer(int client)
     g_bMenuShown[client] = false;
     GenerateRandomOrder(client);
     
-    // 延迟弹出菜单
     CreateTimer(0.5, Timer_ShowAgreement, client);
 }
 
@@ -60,7 +59,6 @@ public Action Event_PlayerSpawn(Event event, const char[] name, bool dontBroadca
     if (!TTT_IsClientValid(client))
         return Plugin_Continue;
     
-    // 未同意规则 → 阻止复活
     if (!g_bHasAgreed[client])
     {
         CS_SwitchTeam(client, CS_TEAM_SPECTATOR);
@@ -78,7 +76,6 @@ public Action Timer_ShowAgreement(Handle timer, int client)
     if (g_bHasAgreed[client])
         return Plugin_Stop;
     
-    // 如果已经弹过菜单，不再弹出
     if (g_bMenuShown[client])
         return Plugin_Stop;
     
@@ -150,7 +147,6 @@ public Action Command_ShowRules(int client, int args)
     if (g_bHasAgreed[client])
         return Plugin_Handled;
     
-    // 命令可以重新打开菜单，但只弹一次
     if (g_bMenuShown[client])
         return Plugin_Handled;
     
