@@ -19,7 +19,6 @@ public Plugin:myinfo = {
 
 int g_ItemID;
 
-// 只允许存在一个假尸体
 int g_iFakeBody = -1;
 
 bool g_bHasItem[MAXPLAYERS + 1];
