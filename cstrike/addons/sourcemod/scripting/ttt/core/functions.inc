@@ -137,7 +137,7 @@ stock bool IsAimingAtPlayer(int client, int target)
 
     float eyePos[3], eyeAngles[3];
     GetClientEyePosition(client, eyePos);
-    GetClientEyeAngles(client, eyeAngles); // <--- 这里修复成了 GetClientEyeAngles
+    GetClientEyeAngles(client, eyeAngles);
 
     Handle trace = TR_TraceRayFilterEx(eyePos, eyeAngles, MASK_SHOT, RayType_Infinite, TraceFilter_OnlyWorld, client);
 
