@@ -24,10 +24,8 @@ public Plugin:myinfo = {
 
 int g_ItemID;
 
-// 标记的武器实体
 ArrayList g_aMarkedWeapons;
 
-// 独立的 HUD 通道
 Handle g_hSyncSG552 = INVALID_HANDLE;
 
 public OnConfigsExecuted()
@@ -100,14 +98,12 @@ public Action TTT_OnItemPurchase(int client, int ItemID)
             TTT_SetWeaponClip(wepent, 50);
             TTT_SetPlayerAmmo(client, wepent, 0);
             
-            // 标记这把武器
             g_aMarkedWeapons.Push(EntIndexToEntRef(wepent));
         }
     }
     return Plugin_Continue;
 }
 
-// ===== 武器切换时设置射速 =====
 public OnWeaponSwitch(int client, int weapon)
 {
     if(!IsValidEntity(weapon))
@@ -122,7 +118,6 @@ public OnWeaponSwitch(int client, int weapon)
     }
 }
 
-// ===== 开火时设置射速 =====
 public Action Event_WeaponFire(Event event, const char[] name, bool dontBroadcast)
 {
     int client = GetClientOfUserId(GetEventInt(event, "userid"));
@@ -144,13 +139,11 @@ public Action Event_WeaponFire(Event event, const char[] name, bool dontBroadcas
     return Plugin_Continue;
 }
 
-// ===== HUD 显示武器名称（独立通道）=====
 public Action OnPlayerRunCmd(int client, int &buttons, int &impulse, float vel[3], float angles[3], int &weapon, int &subtype, int &cmdnum, int &tickcount, int &seed, int mouse[2])
 {
     if(!IsClientValid(client) || !IsPlayerAlive(client))
         return Plugin_Continue;
     
-    // 只有叛徒能看到标记
     if(TTT_GetClientRole(client) != TTT_ROLE_TRAITOR)
         return Plugin_Continue;
     
@@ -191,7 +184,6 @@ public Action TTT_OnTraceAttack(int victim, int &attacker, int &inflictor, float
     if(attacker == victim)
         return Plugin_Continue;
     
-    // 检查当前武器
     int iWeapon = GetEntPropEnt(attacker, Prop_Data, "m_hActiveWeapon");
     if(!IsValidEntity(iWeapon))
         return Plugin_Continue;
@@ -201,15 +193,12 @@ public Action TTT_OnTraceAttack(int victim, int &attacker, int &inflictor, float
     if(!StrEqual(classname, WEAPON_BASE))
         return Plugin_Continue;
     
-    // ===== 关键：只对标记的武器生效 =====
     if(!IsMarkedWeapon(iWeapon))
         return Plugin_Continue;
-    // ====================================
     
     if(damagetype & DMG_BLAST)
         return Plugin_Continue;
     
-    // 治疗
     int health = GetClientHealth(victim);
     int newHealth = health + RoundToNearest(HEAL_AMOUNT);
     
