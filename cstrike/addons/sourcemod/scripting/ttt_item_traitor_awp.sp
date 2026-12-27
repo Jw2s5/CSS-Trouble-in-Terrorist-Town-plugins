@@ -50,7 +50,6 @@ public OnClientDisconnect(int client)
 
 public OnWeaponSwitchPost(int client, int weapon)
 {
-    // 使用默认模型
 }
 
 public Action TTT_OnItemPurchase(int client, int ItemID)
