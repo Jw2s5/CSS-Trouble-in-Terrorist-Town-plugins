@@ -285,7 +285,7 @@ stock Native_GiveClientRadar(Handle Plugin, int Params)
     DispatchKeyValue(ent, "scale", "0.3");
     DispatchKeyValue(ent, "rendermode", "1");
     DispatchKeyValue(ent, "renderamt", "255");
-    DispatchKeyValue(ent, "rendercolor", "255 255 0");  // 黄色标记
+    DispatchKeyValue(ent, "rendercolor", "255 255 0");
     
     DispatchSpawn(ent);
     TeleportEntity(ent, origin, NULL_VECTOR, NULL_VECTOR);
@@ -316,7 +316,7 @@ stock Native_IsBodyFound(Handle Plugin, int Params)
         g_aRagdoll.GetArray(i, body, sizeof(body));
         if(body.Victim == victim)
         {
-            return body.Found; // 返回这具尸体是否已经被发现
+            return body.Found;
         }
     }
     return false;
