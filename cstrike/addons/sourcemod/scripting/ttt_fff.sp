@@ -147,7 +147,7 @@ int GetTargetInCrosshair(int client)
 
         float targetPos[3];
         GetClientAbsOrigin(i, targetPos);
-        targetPos[2] += 40.0;   // 胸部
+        targetPos[2] += 40.0;
 
         float toTarget[3];
         SubtractVectors(targetPos, eyePos, toTarget);
@@ -162,19 +162,15 @@ int GetTargetInCrosshair(int client)
         if(dot < AIM_DOT)
             continue;
 
-        // ===== 射线检查：从眼睛到目标，中间有没有墙 =====
         Handle trace = TR_TraceRayFilterEx(eyePos, targetPos, MASK_SHOT, RayType_EndPoint, TraceFilter_Confirm, client);
         int hitEnt = TR_GetEntityIndex(trace);
         delete trace;
 
-        // 命中墙（0）说明被挡住，跳过
         if(hitEnt == 0)
             continue;
 
-        // 命中其他玩家（挡路的），跳过
         if(hitEnt > 0 && hitEnt <= MaxClients && hitEnt != i)
             continue;
-        // =================================================
 
         if(dot > bestDot)
         {
@@ -188,6 +184,6 @@ int GetTargetInCrosshair(int client)
 
 public bool TraceFilter_Confirm(int entity, int contentsMask, any data)
 {
-    if(entity == data) return false;   // 忽略自己
+    if(entity == data) return false;
     return true;
 }
