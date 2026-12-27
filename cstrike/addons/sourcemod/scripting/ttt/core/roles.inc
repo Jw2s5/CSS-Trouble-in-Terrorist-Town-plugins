@@ -20,20 +20,7 @@ stock SetClientRole(int client, int Role)
     } else if(Role == TTT_ROLE_TRAITOR) {
         g_Client[client].Credits = 2;
     }
-    /*
-    new offset1 = FindSendPropInfo("CBaseCombatWeapon", "m_iClip1");
-    new offset2 = FindSendPropInfo("CBasePlayer", "m_iAmmo");
-    if(Role == TTT_ROLE_DETECTIVE)
-    {
-        new weapon = GivePlayerItem(client, "weapon_ump45");
-        GivePlayerItem()
-        PrintToChat(client, "1: %d | 2: %d", GetEntData(weapon, offset1), GetEntData(client, offset2))
-    }
-    else if(Role == TTT_ROLE_TRAITOR)
-    {
-        GivePlayerItem(client, "weapon_hegrenade");
-    }
-    */
+
     CS_SwitchTeam(client, Role == TTT_ROLE_DETECTIVE ? CS_TEAM_CT : CS_TEAM_T);
     ApplyRoleIcon(client);
     //PrintToChat(client, "你已被选为%s", Role == TTT_ROLE_NONE ? "未选择" : Role == TTT_ROLE_INNOCENT ? "平民" : Role == TTT_ROLE_DETECTIVE ? "侦探" : "叛徒");
