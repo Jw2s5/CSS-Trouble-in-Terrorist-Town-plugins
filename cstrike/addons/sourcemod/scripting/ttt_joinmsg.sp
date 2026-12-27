@@ -69,7 +69,6 @@ public void OnClientPostAdminCheck(int client)
 
     g_bTracked[client] = true;
 
-    // 延迟 1 秒再发：刚连进来的客户端此时还收不到聊天，太早发自己看不见
     CreateTimer(1.0, Timer_AnnounceJoin, GetClientUserId(client), TIMER_FLAG_NO_MAPCHANGE);
 }
 
