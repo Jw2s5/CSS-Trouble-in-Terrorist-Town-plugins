@@ -24,7 +24,6 @@ public OnPluginStart()
     EnsureDirectory();
 }
 
-// ===== 确保目录存在 =====
 void EnsureDirectory()
 {
     char dirPath[PLATFORM_MAX_PATH];
@@ -36,7 +35,6 @@ void EnsureDirectory()
     }
 }
 
-// ===== 玩家反馈命令 =====
 public Action Command_VO(int client, int args)
 {
     if(client == 0)
@@ -79,7 +77,6 @@ public Action Command_VO(int client, int args)
     return Plugin_Handled;
 }
 
-// ===== 写入反馈文件 =====
 void WriteVO(const char[] time, const char[] name, const char[] steamid, const char[] content)
 {
     EnsureDirectory();
