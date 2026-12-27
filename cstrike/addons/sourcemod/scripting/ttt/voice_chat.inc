@@ -1,40 +1,32 @@
 InitChatMsg()
 {
-    // RegConsoleCmd("say", Say_Message); 
     RegConsoleCmd("say_team", Say_Message_Team);
     
     AddCommandListener(Listener_Say, "say");
 }
 
-// 监听 say 命令（模仿你原来的 Say_Message 逻辑）
 public Action Listener_Say(int client, const char[] command, int argc)
 {
     if (client > 0 && IsClientValid(client))
     {
-        // 如果玩家已经死了（包括伪装死）
         if (!IsReallyAlive(client))
         {
             char message[MAX_MESSAGE_LENGTH];
             GetCmdArgString(message, sizeof(message));
             StripQuotes(message);
 
-            // 如果是空消息或者以 / 或 ! 开头，放行
             if (strlen(message) == 0 || message[0] == '/' || message[0] == '!')
                 return Plugin_Continue;
 
-            // 直接调用原版处理逻辑（只发给死人）
             PlayerTalk(client, message, false);
             
-            // 拦截，不让 AllChat 或引擎去广播
             return Plugin_Handled; 
         }
     }
     
-    // 活人说话，放行给 AllChat 接管
     return Plugin_Continue;
 }
 
-// Say_Message 原封不动，只是现在由 Listener_Say 来触发
 stock Action:Say_Message(int client, int args)
 {
     if (args && IsClientValid(client))
@@ -92,7 +84,6 @@ stock PlayerTalk(int client, char Message[MAX_MESSAGE_LENGTH], bool:TeamTalk)
     }
     else
     {
-        // 这里就是你原本写的逻辑，完全没变
         if(IsReallyAlive(client))
         {
             for(int target = 1; target <= MaxClients; target++)
@@ -105,7 +96,6 @@ stock PlayerTalk(int client, char Message[MAX_MESSAGE_LENGTH], bool:TeamTalk)
         }
         else
         {
-            // 死人说话：游戏进行中只给死人看
             for(int target = 1; target <= MaxClients; target++)
             {
                 if(!IsClientValid(target))
@@ -124,7 +114,6 @@ stock PlayerTalk(int client, char Message[MAX_MESSAGE_LENGTH], bool:TeamTalk)
     LogMessage("[%s聊天记录] %N(%s): %s", TeamTalk ? "队内" : "公共", client, RoleName, Message);
 }
 
-// ===== 语音屏蔽核心逻辑 =====
 stock BlockPlayerVoice(int client)
 {
     for(int receiver = 1; receiver <= MaxClients; receiver++)
@@ -133,15 +122,12 @@ stock BlockPlayerVoice(int client)
         {
             if(IsPlayerAlive(receiver))
             {
-                // 活人听不到死者的语音
                 SetListenOverride(receiver, client, Listen_No);
             }
             else
             {
-                // 死人能听到死者的语音
                 SetListenOverride(receiver, client, Listen_Yes);
             }
-            // 死者能听到所有人的语音
             SetListenOverride(client, receiver, Listen_Yes);
         }
     }
@@ -192,4 +178,3 @@ stock ChangeVoiceChannel(sender)
         }
     }
 }
-// ============================
