@@ -15,8 +15,7 @@ public Plugin:myinfo = {
 
 int g_ItemID[3];
 
-#define ARMOR_ADD 60  // 购买的护甲值
-
+#define ARMOR_ADD 60
 public OnConfigsExecuted()
 {
     g_ItemID[0] = TTT_RegisterShopItem("护甲", ITEMTYPE_PassiveEquip, "增加60点护甲值", 1, TTT_ROLE_INNOCENT, -1, 1, 0);
